@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\en}{\mathcal E}
+\newcommand{\pr}{\mathbb P}
+\hypersetup{linkcolor=blue}
+\title{The sharp early tail of the last collision time in a sticky gas with fractional Gaussian velocities}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fractional Gaussian noise of Hurst index $3/4$ we compute the leading constant in the logarithmic probability of early completion of one-dimensional ballistic aggregation. The rate per unit rescaled length is the minimum of $3/(4l)+2\zeta(3/2)l^{3/2}/(3\pi^2)$. The first term counts the constraints on ordered supporting lines. The second is the minimum fractional Dirichlet energy of a sequence of parabolic arches. A finite-dimensional Gaussian tilt retains both costs in the same probability bound.
+\end{abstract}
+
+\section{Result}
+Consider the model of Zhang and Cui \cite{PC,ZC}. Unit masses start at $1,\ldots,n$ with velocities $B(i)-B(i-1)$, where $B$ is centered fractional Brownian motion of index $H=3/4$, with increment variance $|t-u|^{3/2}$ and $B(0)=0$. Clusters move ballistically and stick on contact, conserving momentum. Let $T_n$ be the last merger time, zero if none occur, and put $p(s)=\lim_{n\to\infty}\pr(T_n\le n^{5/4}/s)$.
+
+\noindent\textbf{Theorem.} The inner limit exists and
+\[
+ \boxed{\displaystyle
+ \lim_{s\to\infty}\frac{-\log p(s)}{s^{4/5}(\log s)^{3/5}}
+ =\left(\frac{5\zeta(3/2)}{3\pi^2}\right)^{2/5}.}
+\]
+The value is approximately $0.720832$. The accompanying \texttt{check.js} brackets it between $0.7208315$ and $0.7208318$ using integer arithmetic, the integral test for the zeta tail and Machin's formula for $\pi$. Zhang and Cui established existence and the order of magnitude. We use their hull translation, independent bumps and contrast estimates, giving details to specify the normalization. The main new steps are a sharp regional energy bound, counting successive contacts without losing a fraction of them, and matching those costs by planting an almost periodic contact set.
+
+\newpage
+\section{Normalization and the Gaussian shift}
+Write $s=m^{5/4}b$, $b=\sqrt{\log m}$, with real $m>1$. By self-similarity the probability before taking the particle limit is the following grid probability on $[0,m]$. Sample $B$ at $jm/n$ and take the lower convex hull. On each face $[a,d]$ with endpoint chord $L_{ad}$ require
+\begin{equation}\label{bar}
+ B(x)-L_{ad}(x)\ge b\,h_{ad}(x),\qquad h_{ad}(x)=(x-a)(d-x)/2
+\end{equation}
+at all its grid sites. Indeed the slopes of the lower hull of cumulative free positions are cluster positions. They move as block averages until equal neighbors merge, and a point once above its block chord remains so since its excess is affine in time and initially negative. The terminal partition is given by cumulative velocities, almost surely without ties. Dividing cumulative free positions by time and rescaling adds $bx^2/2$ up to an affine function, preserving endpoint slope order and giving (\ref{bar}).
+
+Use an isonormal process $W$ on the completion of step functions with covariance given by the kernel $(3/8)|x-y|^{-1/2}$ on the line. Thus $B(t)=W(\mathbf1_{[0,t]})$. With Fourier transform $\widehat v(\xi)=\int e^{-ix\xi}v(x)\,dx$, the covariance multiplier is $c|\xi|^{-1/2}$, $c=3\sqrt{2\pi}/8$, by the cosine integral. For a path shift of derivative $v$ write $Jv$ for its Gaussian direction, so $\langle Jv,w\rangle=\int vw$. Its squared norm is
+\[
+ \en_{\R}(v)=\frac1{2\pi c}\int |\widehat v(\xi)|^2|\xi|^{1/2}\,d\xi
+ =C_H\iint_{\R^2}\frac{|v(x)-v(y)|^2}{|x-y|^{3/2}}\,dx\,dy .
+\]
+Here $C_H$ is fixed by Plancherel, with $C_H^{-1}=c\int_{\R}|1-e^{it}|^2|t|^{-3/2}dt$. These identities follow by Fourier duality and integrating the squared translation difference. Equivalently one may realize $W$ on the entire weighted Fourier space. Any Gaussian shift there has a locally square integrable derivative with this energy, by splitting frequencies at one (low frequencies are integrable by Cauchy--Schwarz, high ones square integrable). The difference formula extends by truncation. Denote the double integral including $C_H$ restricted to $I^2$ by $\en_I$.
+
+\newpage
+Let $g_\Pi$ equal $(a+d)/2-x$ on each face of a partition $\Pi$, extended by zero. A single such ramp of length $l$ costs $O(l^{5/2})$ by scaling. The energy of a disjoint sum is at most twice the sum of energies by the pointwise difference formula. For the random terminal partition $\Pi$ the probability of (\ref{bar}) equals
+\begin{equation}\label{shift}
+ \E\exp\{-bW(Jg_\Pi)-b^2\en_{\R}(g_\Pi)/2\}.
+\end{equation}
+On each partition cell translation by $bJg_\Pi$ maps the cell bijectively onto its successful part since the arches vanish at contacts. Use the Gaussian density shift separately there, including any unused Gaussian coordinates. This full-space version of \cite[eq.~(2)]{ZC} will be useful below.
+
+\paragraph{Independent local shifts.}
+For disjoint translates $\phi_i$ of a fixed smooth compact bump inside $(0,m)$, $e_i=\sigma J\phi_i'$ define a contraction from coefficient space to Gaussian space for small fixed $\sigma>0$ by the disjoint sum estimate. Hence we can write
+\[
+ W(w)=W_0(w)+\sum_i Z_i\langle e_i,w\rangle
+\]
+with independent standard normals $Z_i$ independent of a Gaussian residual of covariance at most the original one. This adds $\sigma Z_i\phi_i$ to the path. In particular almost surely no supporting line touches the continuous graph three times. For three separated rational closed intervals (allowing domain endpoints), the two outer tilted minima can agree for at most one tilt by strict ordering of the intervals. A bump constant one on the middle interval, zero on the outer two, gives a continuous independent shift at that tilt. Take a countable union.
+
+\paragraph{Particle limit.}
+At fixed $m$ the interpolants and their convex minorants converge uniformly, the latter by monotonicity and vertical translation. Inside any strict gap of the limiting minorant the enclosing endpoints converge to the gap endpoints by compactness and absence of triple contacts. At other points except the countable gap endpoints, enclosing lengths tend to zero by the same argument. Thus $g_\Pi$ converges almost everywhere, taking zero on the remaining contact set. Its total variation is at most $2m$ including exterior jumps. The Fourier bound $C_m\min(1,|\xi|^{-1})$ gives energy convergence. Also $Y(t)=W(J\mathbf1_{[0,t]})$ has continuous paths by increment variance $O(|t-u|^{1/2})$, and $W(Jg_\Pi)=-\int Y\,dg_\Pi$ by integration by parts on each deterministic cell. Weak convergence of the derivative measures and Gaussian exponential integrability of $\sup|Y|$ now give convergence in (\ref{shift}) to a positive expectation.
+
+\newpage
+\section{The cost of a long string of arches}
+Put
+\[
+ c_*=\frac{2\zeta(3/2)}{3\pi^2},\qquad
+ A_*=\inf_{l>0}\left\{\frac{3}{4l}+c_*l^{3/2}\right\}.
+\]
+We need a uniform regional estimate for an interval $I$ of length $L$ partitioned into $k$ pieces. Suppose an absolutely continuous $X$ on $I$ has nondecreasing chord slopes across the pieces and dominates each chord plus its arch $h_{ad}$. We claim
+\begin{equation}\label{reg}
+ \tfrac12\en_I(X')+\tfrac34 k\ge (A_*-o(1))L \qquad(L\to\infty).
+\end{equation}
+
+\paragraph{Projection onto the arches.}
+First $\en_I(X')\ge\en_I(g_\Pi)$. Indeed write $X'=g_\Pi+u+r'$ with $u$ the nondecreasing chord slopes and $r\ge0$ vanishing at all partition points. The cross term with $u$ is nonnegative. For a unit upward step at a knot, integrate across the step. On the right each ramp is weighted by a decreasing function, the integral of the kernel over the left side. On the left each ramp has increasing weight and enters with a minus sign. Both contributions are nonnegative by the zero mean and decrease of the ramps.
+
+For the other cross term put
+\[
+ D(x)=\int_I\frac{g_\Pi(x)-g_\Pi(y)}{|x-y|^{3/2}}\,dy .
+\]
+This decreases inside each piece. In coordinates $I=[0,L]$, the linear part $-x$ contributes $2(\sqrt{L-x}-\sqrt x)$, and each positive step contributes a decreasing function on either side of its jump by direct integration. Thus $\int_I r'D\ge0$ by integration by parts. To justify this when the energy is finite, $r'$ is in $L^2$, hence $r=o(\sqrt{\mathrm{dist}})$ at each endpoint of a piece, while $D=O(1/\sqrt{\mathrm{dist}})$. The cross integral can be symmetrized absolutely even with the two $r'$ terms separated. Indeed finite regional energy gives $r'\in L^3(I)$ by the one-dimensional fractional Sobolev embedding $H^{1/4}\subset L^4$ on bounded intervals, and the absolute kernel integral for the ramp differences is in $L^{3/2}$. This proves the projection assertion.
+
+\newpage
+\paragraph{Periodic comparison.}
+Define periodic energy per unit length by averaging the first variable over one period and integrating the second over the line. In Fourier series this gives
+\[
+ c^{-1}\sum_{n\ne0}|2\pi n/L|^{1/2}|\widehat g_n|^2
+\]
+with normalized coefficients. A periodic ramp pattern has derivative $-1$ plus positive jumps of total mass $L$ at its $k$ knots. For the probability $\mu$ of normalized jumps on the circle, the half energy per unit length is therefore
+\[
+ \frac{L^{3/2}}{c(2\pi)^{3/2}}
+ \sum_{n\ge1}\frac{|\widehat\mu_n|^2}{n^{3/2}}
+ \ \ge\ c_*(L/k)^{3/2}.
+\]
+Equality holds for equal intervals.
+
+Here is a proof valid for arbitrary positive jump weights. For $0<r<1$, the Poisson kernel is a positive multiple of $(a-x)^{-1}$, $a=(1+r^2)/(2r)$, $x=\cos\theta$. Write $Q(x)=(T_k(x)-1)/(x-1)$ with $T_k(\cos\theta)=\cos(k\theta)$. The polynomial
+\[
+ P(x)=\frac{Q(a)-Q(x)}{Q(a)(a-x)}
+\]
+minorizes $(a-x)^{-1}$ on $[-1,1]$ since $Q$ is the squared modulus of $\sum_{j=0}^{k-1}e^{ij\theta}$. All Fourier coefficients of $P(\cos\theta)$ are nonnegative. Indeed $Q$ has nonnegative cosine coefficients and
+\[
+ \frac{T_j(a)-T_j(x)}{a-x}
+ =U_{j-1}(a)+2\sum_{d=1}^{j-1}U_{j-1-d}(a)T_d(x)
+\]
+by the Chebyshev recurrence, where $U_i(\cosh t)=\sinh((i+1)t)/\sinh t$.
+The pair average is bounded below by the constant coefficient plus the diagonal correction $[(a-1)^{-1}-P(1)]/k$ since the squared weights sum to at least $1/k$. Uniform $k$th roots attain this bound by the zeros of $Q$ and the degree of $P$ (for $k=1$ use $P=0$). Expand the Poisson kernel, subtract one and integrate against $(-\log r)^{1/2}dr/r$ to obtain the asserted series comparison by the gamma integral.
+
+\newpage
+\paragraph{Removing the end effect.}
+It suffices to consider $\en_I(g_\Pi)=O(L)$ with a fixed constant. The within-piece integrals imply $\sum l_i^{5/2}=O(L)$, hence $\max l_i=O(L^{2/5})$ and $\sum l_i^3=O(L^{6/5})$. Cut independently and uniformly in the first and last $\delta L$ of $I$, for fixed $0<\delta<1/4$. On the retained interval $J$ reset the ramps on the cut pieces. The old primitive still dominates its new arches with equality relative to each new chord, since its second derivative is $-1$ there. The first chord slope is nonpositive since its right endpoint has height zero. The last is nonnegative, and interior slopes are zero. Thus by projection the reset energy on $J$ is at most the original energy.
+
+The excess from periodic extension over the regional energy, per period, is bounded by
+\[
+ C\int_J l(x)^2\big[(x-\inf J)^{-1/2}+(\sup J-x)^{-1/2}\big]\,dx ,
+\]
+where $l(x)$ is the original piece length. This follows by bounding a squared difference by twice the sum of squares and folding the exterior copies back into $J$. Its expectation is $O_\delta(L^{-1/2}\sum l_i^3)=o(L)$. Choose cuts with at most this error. The periodic comparison with at most $k$ pieces proves (\ref{reg}) after $\delta\downarrow0$.
+
+\section{Two probability estimates}
+All estimates below apply for sufficiently fine particle grids at each $m$. Terms $o(1)$ in the large-$m$ bounds are uniform over those grids.
+
+\paragraph{Separated contacts under any deterministic shift.}
+In $[\gamma m,(1-\gamma)m]$, $0<\gamma<1/2$, prescribe $k=O(m)$ small cells of fixed width with fixed positive gaps. Require a contact in each and a path supremum at most $C m^{H+1/2} b$. Under any deterministic mean the probability is at most
+\begin{equation}\label{price}
+ \exp\{-\tfrac34 k\log m+o(m\log m)\}.
+\end{equation}
+Indeed ordered supporting slopes are bounded by $C_\gamma m^{1/4}b$ using the two endpoints. Round them down in units $D=m^{-3/4}b$. There are $\exp(O(m))$ nondecreasing lists by counting multisets. All but $O(m/\log m)$ successive links have both distance at most $\log m$ and rounded slope increment at most $D\log m$ by summing distances and increments.
+
+\newpage
+In each cell take the minimum over grid points of the path minus the rounded slope times displacement from the cell center. This approximates the corresponding supporting line's height at the center within $O(D)$ by contact and support. Hence on each retained link the next minimum is determined up to $O(D\log^2m)$ by the preceding minimum and rounded slopes, by sandwiching the contact chord slope between the two supports. Condition on the residual after introducing independent bumps constant one on the cells. Exposing their normals in order costs at most $C D\log^2 m$ per retained link by the bounded normal density. This uses all links in each chain. Union over the lists proves (\ref{price}).
+
+\paragraph{Contrasts.}
+On intervals of size $O(d)$ indexed by bins of length $d$, take one contrast per selected bin, with coefficients of bounded total variation annihilating affine functions. For $r$ bins the supremum of the sum over such choices has mean $O(rd^H)$ and Gaussian variance parameter $O(rd^{2H})$. The mean follows from expected path oscillations. For any fixed choices the covariance at bin distance $j$ is $O(d^{2H}(1+j)^{2H-4})$ by subtracting constant and linear Taylor terms in each variable in $|x-y|^{2H}$ for separated bins, and by Cauchy--Schwarz nearby. Summation gives the variance parameter. We use Gaussian concentration for suprema, so a deviation $t>0$ costs at most $\exp(-ct^2/(rd^{2H}))$. Absolute values are allowed by including both signs.
+
+Two consequences will be used with any prescribed exponential rate $R$ at speed $m\log m$.
+\begin{enumerate}
+\item On (\ref{bar}), faces of length above $D_0$ cover at most $\delta m$ except with probability $\le e^{-Rm\log m}$ for sufficiently large fixed $D_0$. Indeed at some dyadic scale $d=2^jD_0$ a violation gives $r$ faces of lengths in $[d,2d)$ with $rd\ge c\delta m\,2^{-j/2}$. Their left endpoints are in distinct bins. Middle-third grid contrasts above the endpoint chords are at least $cbd^2$ each. The cost exponent is at least $crb^2 d^{5/2}$, absorbing the $\exp(O(m/d+1))$ bin choices and the scale sum by increasing $D_0$.
+\item In disjoint windows of fixed length $L$, interpolate $B/b$ on a common subdivision of spacing $d=L/q$. For any $\epsilon,\delta>0$, all but $\delta m/L$ windows have uniform error at most $\epsilon$ except with the same probability bound for $q$ sufficiently large. A bad window supplies one contrast of size $\epsilon b$ on a mesh interval. The exponent is at least $c(\delta m/L)\epsilon^2 b^2 d^{-2H}$ before the $\exp(O(m/d))$ choices.
+\end{enumerate}
+
+\newpage
+\section{Upper bound on the probability}
+Keep full windows of length $L$ in the central interval of (\ref{price}). In each window let $e$ be half the least regional energy of a derivative of a path interpolating $B/b$ on the subdivision, with its endpoint chord removed. The sum of these costs is bounded by the Gaussian quadratic cost of the mesh observations modulo window chords. More precisely write their whitened coordinates as $Z/b$ with $Z$ standard normal in dimension $O_{L,q}(m)$, discarding dependencies. Then
+\[
+ b^2\sum e\le |Z|^2/2.
+\]
+Indeed the minimum shift realizing the observations is the orthogonal projection onto their Gaussian span, with squared norm $|Z|^2/b^2$. Restriction to disjoint squares in the difference integral decreases energy. Removing affine functions leaves regional energy unchanged.
+
+We detail the deterministic compactness step to handle contacts arbitrarily close together. In a window let $k$ be the maximum number of grid contacts separated by at least $\rho>0$ within the closed window. Consider windows having a contact within $D_0$ of either end (one at each end), with interpolation error at most $\epsilon$. For $L$ sufficiently large relative to fixed $D_0$ and any $\delta>0$, we have
+\begin{equation}\label{window}
+ e+\tfrac34 k\ge (A_*-\delta)L
+\end{equation}
+for sufficiently small $\rho,\epsilon$, sufficiently fine subdivisions and sufficiently fine particle grids on (\ref{bar}).
+
+Otherwise take a violating sequence with $\rho,\epsilon,d,m/n\to0$, keeping $L$ fixed. Both $e$ and $k$ stay bounded. Near-minimal interpolants after chord subtraction have derivatives of mean zero bounded in $L^2$ by the regional integral (bound the kernel below by $L^{-3/2}$). They are equicontinuous, and converge along a subsequence uniformly with weak derivative convergence and lower semicontinuous energy by the truncated difference integrals. Their mesh interpolations differ from them by $O_L(\sqrt d)$. Thus the chord-subtracted observed paths converge to the same limit. The contact sets converge along a subsequence in Hausdorff distance to a finite set of at most $\liminf k$ points, taking $k$ constant on the subsequence. Between each two successive distinct limiting contacts there is a spanning grid face with endpoints converging to those contacts, by taking the face at their midpoint. Its arch inequality passes to the limit by grid density. Limiting chord slopes are ordered by convexity. The limiting number of pieces is at most $k-1$, so charging $3k/4$ suffices. Apply (\ref{reg}) between the extreme contacts, at distance at least $L-2D_0$, to obtain a contradiction for large $L$. This proves (\ref{window}) uniformly, with no bound on the actual number of microscopic faces.
+
+\newpage
+Choose $R>A_*+2$. The path supremum restriction in (\ref{price}) fails with probability at most $e^{-Rm\log m}$ for sufficiently large $C$ by scaling and Gaussian concentration. Choose $D_0$ as in the first contrast estimate. Use integer $L$ large and allow $L$ window offsets $0,1,\ldots,L-1$. Among all integer boundary positions in the central interval at most $2\delta m$ are inside long faces since their number is at most $\delta m/D_0$ and $D_0>1$. Some offset therefore loses at most $4\delta m/L$ windows through a missing near-end contact. At other boundaries a face of length at most $D_0$ supplies the needed contacts. Choose $\rho,\epsilon$ and then $q$ as above so the second contrast estimate applies for every offset. Discard its exceptional windows.
+
+Take maximizing separated contact lists from the retained windows, discarding at most two contacts per window to keep distance at least $\rho/2$ from its ends. Specifying cells on a fixed grid of width $\rho/10$ containing those points costs $\exp(O(m))$ possibilities. With $k'$ the total number kept, we have
+\[
+ |Z|^2/(2b^2)+\tfrac34 k'\ge
+ (A_*-\delta)\big[(1-2\gamma-5\delta)m-2L\big]-2m/L .
+\]
+To charge both terms, first discard $|Z|>C' b\sqrt m$ at rate $R$ by the Gaussian square moment generating function. Cover the remaining ball by balls of radius $\delta b\sqrt m$ with $\exp(O(m))$ centers by volume comparison. In a ball centered at $z$ tilt the full Gaussian law to mean $z$ in the whitened coordinates. The original density relative to this tilt at $Z$ is
+\[
+ \exp\{-|Z|^2/2+|Z-z|^2/2\}.
+\]
+The shifted path has a deterministic mean, so (\ref{price}) still applies after dropping all other conditions except the prescribed contacts and supremum restriction. The two exponents thus add, with loss at most $\delta^2 m b^2/2$. All choices cost $\exp(O(m))$ at fixed parameters. The loss $2/L$ can be made arbitrarily small while holding $D_0$ fixed. Taking the grid limit, then $m\to\infty$, arbitrarily large $L$ and finally $\delta,\gamma\downarrow0$, gives
+\[
+ \liminf_{s\to\infty}\frac{-\log p(s)}{m\log m}\ge A_* .
+\]
+
+\newpage
+\section{Matching probability from planted contacts}
+Fix $l>0$, set $k=\lfloor m/l\rfloor$, $d=m/k$, and choose $0<\rho<l/10$. We construct a terminal partition with contacts confined to radius-$\rho$ neighborhoods of the interior points $id$ and the endpoints, with at least one contact in every such neighborhood. Work first with a deterministic mean
+\[
+ Q(t)=\tfrac12 m^{-3/4} t(t-m).
+\]
+Its direction $u=J(Q'\mathbf1_{[0,m]})$ has squared norm $O(m)$ by scaling. Take the independent bumps of Section 2 in the interior neighborhoods, equal to one on their middle thirds, nonnegative and at most one. Denote the residual path by $B_0$. Require
+\begin{equation}\label{small}
+ \sup_{[0,m]}|B_0|\le1,\qquad
+ \sup_{|t-v|\le 3l,\ 0\le t,v\le m}
+ |W_0(J\mathbf1_{[0,t]})-W_0(J\mathbf1_{[0,v]})|\le C_l .
+\end{equation}
+These joint requirements cost at most $O_l(m)$ in negative log probability. Here are details. Use a dyadic interval of length in $[m,2m)$ starting at zero. For the first process bound every dyadic edge increment of length $2^j$ by $a_0/(1+|j|)^2$ for all scales through that length, with $a_0$ small enough for chaining. For the second impose the same bounds only at scales up to one, chaining across a bounded number of unit intervals. By the Gaussian correlation inequality \cite{GC} the simultaneous probability is at least the product of the individual strip probabilities, first on finite lists then by passage to the limit. At $j\ge0$ each first-process cost is $O(1+j)$ and there are at most $2m\,2^{-j}$ edges. At $j<0$ both costs decay faster than any power of $2^j$ by the increment standard deviation bounds $2^{3j/4}$ and $C2^{j/4}$. This proves the claim using continuity.
+
+Subtract the line joining the two endpoint values of $B_0$, writing the result as $B_1$, so $|B_1|\le2$. Add a fixed smooth nonnegative deterministic shift $U$ on $[0,m]$, vanishing at both ends and equal to $5$ outside their $\rho$-neighborhoods, with fixed smooth transitions. Its derivative has energy $O_\rho(1)$ by disjoint supports. Use the combined mean $Q+U$ from now on.
+
+\newpage
+Conditionally on (\ref{small}), tune each independent normal so the grid minimum of $B_1+U+\sigma Z_i\phi_i$ in its neighborhood lies in
+\[
+ [-4-\eta,-4+\eta],\qquad \eta=m^{-3/4}l^2/100 .
+\]
+This is possible in a fixed bounded range by a middle-third grid point and the bound on $B_1$. The minimum is continuous nondecreasing and $\sigma$-Lipschitz in $Z_i$, so each conditional probability is at least $c_{\rho,l}\eta$. This costs $(3/4)k\log m+O_{\rho,l}(m)$. Endpoint neighborhoods need no tuning.
+
+For an interior minimum at $x$, tilt by $Q'(x)$ after the affine subtraction. At every site outside that neighborhood the quadratic adds $\tfrac12 m^{-3/4}(t-x)^2$ relative to its tangent. In other interior neighborhoods this exceeds $2\eta$ by separation, and elsewhere the residual after removing $Q$ is at least $-2$. Thus a contact is forced in the chosen neighborhood. Outside all neighborhoods the residual is at least $3$, so no contact is possible there. Indeed the chord between selected minima or domain endpoints lies below $Q$ plus $m^{-3/4}(d+2\rho)^2/8$, by the quadratic interpolation formula. This proves the claimed localization, allowing arbitrarily many additional contacts inside the neighborhoods.
+
+\paragraph{Controlling the density factors.}
+Write $u_*=u+J U'$ with zero extension of the derivative. Under the mean shift, the evaluation of the random linear term in (\ref{shift}) is
+\[
+ W_0(Jg_\Pi)+\sum_i Z_i\langle e_i,Jg_\Pi\rangle
+ +\langle u_*,Jg_\Pi\rangle .
+\]
+Its first term is $O_l(m)$ by (\ref{small}) and integration by parts on each ramp, subtracting its left-end process value since the ramp derivative measure has total mass zero. The other terms are $O_{\rho,l}(m)$ by contraction, bounded normals and $\en_{\R}(g_\Pi)=O_l(m)$ from the bounded mesh. For the change back from the shifted law the density is $\exp(-W(u_*)-\|u_*\|^2/2)$ in centered coordinates. Exclude $|W(u_*)|>m(\log m)^{3/4}$, of probability at most $2\exp(-c_l m(\log m)^{3/2})$ for large $m$. This leaves the planted probability unchanged at leading order. Both density corrections apart from the quadratic arch cost are now $o(m\log m)$.
+
+\newpage
+\paragraph{Continuity of the arch cost.}
+Let $g^0$ be the equal-spacing ramp train on $[0,m]$, zero elsewhere. All but $O_l(\rho m)$ length lies in the central parts between neighborhoods, where the corresponding endpoints differ by at most $\rho$. There the ramps differ by at most $\rho$. Everywhere the ramps are bounded by $O_l(1)$ and each train has variation $O(m)$. Consequently $v=g_\Pi-g^0$ satisfies
+\[
+ \|v\|_2^2\le C_l\rho m,\qquad
+ \int |v(x+t)-v(x)|^2\,dx\le C_l m\min(|t|,\rho).
+\]
+The second bound uses the $L^1$ translation estimate for bounded variation and the uniform bound. Integration in $t$ gives $\en_{\R}(v)\le C_l m\sqrt\rho$. The zero extension energy of $g^0$ differs from its periodic energy over $k$ periods by $O_l(\sqrt m)$, by the exterior kernel estimate of Section 3 with bounded ramp lengths. Thus
+\[
+ \tfrac12\en_{\R}(g_\Pi)\le m\big[c_*d^{3/2}+O_l(\rho^{1/4})+o(1)\big].
+\]
+Inserting the planted event in (\ref{shift}), taking $n\to\infty$ first and then $m\to\infty$, gives
+\[
+ \limsup_{s\to\infty}\frac{-\log p(s)}{m\log m}
+ \le \frac{3}{4l}+c_*l^{3/2}+O_l(\rho^{1/4}).
+\]
+Send $\rho$ to zero and minimize at $l=(2c_*)^{-2/5}$. The minimum is $5/(4l)$. Finally $s^{4/5}(\log s)^{3/5}\sim(5/4)^{3/5}m\log m$, giving the stated constant. \hfill$\square$
+
+\begin{thebibliography}{3}\raggedright
+\bibitem{PC} X. Zhang and Z. Cui, \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-91268}{Physics Commons PC-91268}, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11392}{original problem 11392}.
+\bibitem{ZC} X. Zhang and Z. Cui, \emph{How early can a sticky gas stop colliding?} \href{https://github.com/DelicateNorman/early-sticky-gas/blob/84f397e273bd8c488d98ffbc941f22dbddf9f038/proof.md}{Research note}, especially pp.~4--10 and 13--20.
+\bibitem{GC} R. Lata{\l}a and D. Matlak, \emph{Royen's proof of the Gaussian correlation inequality}, \href{https://arxiv.org/abs/1512.08776}{arXiv:1512.08776}.
+\end{thebibliography}
+\end{document}
+
