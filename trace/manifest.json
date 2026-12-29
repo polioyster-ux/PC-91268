@@ -1,0 +1,34 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91268",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-28T21:01:11Z",
+  "ended": "2026-12-28T21:46:49Z",
+  "events": 134,
+  "events_with_time": 134,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Scoped to both original PC-91268 turns, from problem selection through submission. Other turns, duplicate telemetry, private internal records and runtime instructions excluded.",
+    "Identifying details, scratch listing and binary PDF previews removed. Tool text retains original output limits. Call identifiers relabeled in order."
+  ],
+  "removed": {
+    "runtime id": 15,
+    "author": 5,
+    "affiliation": 3,
+    "identifier": 22,
+    "workspace": 2,
+    "email": 1
+  },
+  "sources": [
+    {
+      "file": "codex-task-window.jsonl",
+      "records": 134,
+      "sha256": "7a01004fd7c03e94aa8724e42cb12fad20dd152f595c8755dace2f97fa60d88f"
+    }
+  ]
+}
